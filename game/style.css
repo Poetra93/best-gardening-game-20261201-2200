@@ -1,0 +1,157 @@
+/* Kebon Lega — Taman Sunda. Warm soil, leaf green, terracotta. Beds are the hero. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+  background: #2e4a2f;
+  color: #2c2417;
+  font-size: 15px;
+}
+#app {
+  width: 1280px; margin: 0 auto; min-height: 100vh;
+  background: linear-gradient(#f7ecd2, #efe0b8);
+  display: flex; flex-direction: column;
+}
+/* ---- top bar ---- */
+#topbar {
+  display: flex; align-items: center; gap: 12px;
+  background: #3f6b3a; color: #fff8e6;
+  padding: 8px 16px; border-bottom: 4px solid #2e4a2f;
+}
+.brand { font-size: 23px; font-weight: 900; letter-spacing: 1px; white-space: nowrap; }
+.brand-leaf { font-size: 22px; }
+.brand-sub { font-size: 12px; font-weight: 400; opacity: .85; margin-left: 6px; }
+.stat {
+  background: #2e4a2f; border-radius: 10px; padding: 7px 12px;
+  font-size: 16px; white-space: nowrap;
+}
+.stat b { color: #ffd94d; }
+#xpBar {
+  display: inline-block; width: 70px; height: 9px; background: #1d301c;
+  border-radius: 5px; margin-left: 7px; vertical-align: middle; overflow: hidden;
+}
+#xpFill { display: block; height: 100%; width: 0%; background: #ffd94d; border-radius: 5px; }
+.topbtn {
+  background: #2e4a2f; color: #fff; border: none; border-radius: 9px;
+  font-size: 17px; padding: 7px 10px; cursor: pointer;
+}
+.topbtn:hover { background: #24401f; }
+.endday {
+  margin-left: auto; background: #e07840; color: #fff; border: none;
+  font-size: 15px; font-weight: 800; border-radius: 11px; padding: 8px 12px; cursor: pointer;
+  box-shadow: 0 3px 0 #a34d22; white-space: nowrap;
+}
+.endday:hover { background: #ef8a52; }
+.endday:active { transform: translateY(2px); box-shadow: none; }
+/* ---- middle ---- */
+#middle { display: flex; gap: 12px; padding: 8px 14px 4px; flex: 1; }
+aside { background: #fff8e6; border: 2px solid #d9c48f; border-radius: 14px; padding: 8px 10px; }
+#tools { width: 232px; flex: none; }
+#side { width: 268px; flex: none; }
+aside h2 { font-size: 15px; margin: 4px 0 6px; color: #3f6b3a; }
+aside h2:first-child { margin-top: 0; }
+.keys { font-size: 11px; color: #8a7a55; font-weight: 400; }
+.free-tag {
+  background: #3f6b3a; color: #fff; font-size: 11px; font-weight: 800;
+  border-radius: 6px; padding: 2px 7px; vertical-align: middle;
+}
+.tool-btn, .seed-btn, .shop-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: #fdf6df; border: 2px solid #d9c48f; border-radius: 10px;
+  padding: 5px 8px; margin-bottom: 5px; cursor: pointer; text-align: left;
+  font-family: inherit; font-size: 13.5px; color: #2c2417;
+}
+.tool-btn:hover, .seed-btn:hover, .shop-btn:hover:not(:disabled) { border-color: #3f6b3a; background: #fffbe9; }
+.tool-btn.selected, .seed-btn.selected { border-color: #e07840; background: #ffe9d6; box-shadow: 0 0 0 2px #e07840; }
+.tool-btn .ico, .seed-btn .ico { font-size: 20px; width: 26px; text-align: center; flex: none; }
+.tool-btn .nm, .seed-btn .nm { font-weight: 800; }
+.tool-btn .ds, .seed-btn .ds { font-size: 11.5px; color: #7a6a45; line-height: 1.2; }
+.tool-btn kbd, .seed-btn kbd {
+  margin-left: auto; background: #e8dcb8; border-radius: 5px; padding: 1px 6px;
+  font-size: 11px; font-weight: 700; flex: none;
+}
+.seed-btn.locked { opacity: .55; cursor: not-allowed; }
+.seed-btn .tag { font-size: 11px; color: #b3541e; font-weight: 800; }
+.tip { font-size: 12px; color: #7a6a45; line-height: 1.35; margin-top: 3px; }
+/* ---- garden canvas ---- */
+#garden-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+#garden {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  border: 3px solid #2e4a2f; cursor: pointer; background: #8ec06a;
+}
+#toast {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  background: rgba(44, 36, 23, .88); color: #fff8e6; font-weight: 700;
+  padding: 8px 16px; border-radius: 20px; font-size: 15px;
+  opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#daycard[hidden], #help[hidden] { display: none; }
+#daycard {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 40, 26, .72); border-radius: 14px; z-index: 5;
+}
+#daycard .card {
+  background: #fff8e6; border-radius: 16px; padding: 22px 30px; text-align: center;
+  border: 3px solid #e07840; max-width: 460px;
+}
+#daycard h3 { font-size: 24px; color: #3f6b3a; margin-bottom: 8px; }
+#daycard p { font-size: 15px; line-height: 1.5; margin: 4px 0; }
+#daycard .big { font-size: 19px; font-weight: 800; color: #b3541e; }
+#help {
+  position: absolute; inset: 24px 60px; background: #fff8e6; border-radius: 16px;
+  border: 3px solid #3f6b3a; padding: 20px 26px; z-index: 6; overflow: auto;
+}
+#help h3 { font-size: 21px; color: #3f6b3a; margin-bottom: 10px; }
+#help p { font-size: 15px; line-height: 1.55; margin: 6px 0; }
+#help .keys-line { font-size: 13px; color: #7a6a45; margin-top: 12px; }
+#help button {
+  margin-top: 12px; background: #3f6b3a; color: #fff; border: none; font-size: 15px;
+  font-weight: 700; padding: 8px 18px; border-radius: 9px; cursor: pointer;
+}
+/* ---- side panel ---- */
+#calendar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.season-cell {
+  border: 2px solid #d9c48f; border-radius: 9px; padding: 5px 4px; text-align: center;
+  background: #fdf6df; font-size: 12px;
+}
+.season-cell .s-name { font-weight: 800; font-size: 12.5px; }
+.season-cell .s-days { letter-spacing: 1px; margin-top: 2px; }
+.season-cell .s-days i {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #d9c48f; margin: 0 1px; font-style: normal;
+}
+.season-cell .s-days i.done { background: #3f6b3a; }
+.season-cell .s-days i.now { background: #e07840; outline: 2px solid #e07840; }
+.season-cell.active { border-color: #e07840; background: #ffe9d6; }
+.bonus { font-size: 12.5px; color: #b3541e; line-height: 1.4; margin: 7px 0 2px; font-weight: 700; }
+#forecast { display: flex; gap: 6px; }
+.fc-day {
+  flex: 1; text-align: center; background: #fdf6df; border: 2px solid #d9c48f;
+  border-radius: 9px; padding: 6px 2px; font-size: 12.5px;
+}
+.fc-day .fc-ico { font-size: 22px; }
+.fc-day.today { border-color: #e07840; background: #ffe9d6; }
+.shop-btn { font-size: 13px; }
+.shop-btn:disabled { opacity: .5; cursor: not-allowed; }
+.shop-btn .price { margin-left: auto; font-weight: 800; color: #b3541e; flex: none; }
+#log { list-style: none; font-size: 12.5px; line-height: 1.45; color: #5d4f30; }
+#log li { padding: 3px 0; border-bottom: 1px dashed #e0d2a8; }
+/* ---- bottom bar ---- */
+#bottombar {
+  display: flex; align-items: center; gap: 16px;
+  background: #3f6b3a; color: #fff8e6; padding: 8px 16px;
+  border-top: 4px solid #2e4a2f;
+}
+#harvestBox { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.harvest-title { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.harvest-list { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.harvest-list b { color: #ffd94d; }
+.sell {
+  background: #ffd94d; color: #2c2417; border: none; font-weight: 800; font-size: 15px;
+  border-radius: 10px; padding: 8px 14px; cursor: pointer; box-shadow: 0 3px 0 #b8932a; flex: none;
+}
+.sell:hover { background: #ffe27a; }
+.sell:disabled { opacity: .45; cursor: not-allowed; }
+.sell-value { font-size: 13px; color: #ffd94d; font-weight: 700; white-space: nowrap; }
+#hint { font-size: 13.5px; opacity: .9; text-align: right; max-width: 430px; }

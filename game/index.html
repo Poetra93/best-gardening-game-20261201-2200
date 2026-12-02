@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebon Lega — Taman Sunda</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-leaf">🌿</span> KEBON LEGA <span class="brand-sub">Taman Sunda &middot; free seeds</span></div>
+    <div class="stat" id="stat-coins" title="Coins — sell your harvest to earn more">🪙 <b id="coins">20</b></div>
+    <div class="stat" id="stat-day" title="Day and season">📅 <b id="dayLabel">Day 1 &middot; Semi</b></div>
+    <div class="stat" id="stat-weather" title="Today's weather">☀️ <b id="weatherLabel">Sunny</b></div>
+    <div class="stat" id="stat-level" title="Level — earn XP by planting, watering and harvesting">⭐ <b id="levelLabel">Lv 1</b><span id="xpBar"><span id="xpFill"></span></span></div>
+    <button id="btn-sound" class="topbtn" title="Sound on/off (M)">🔊</button>
+    <button id="btn-help" class="topbtn" title="How to play (H)">❓</button>
+    <button id="btn-endday" class="endday" title="End the day — crops grow overnight (Space)">🌙 Tutup Poe &middot; End Day</button>
+  </header>
+
+  <div id="middle">
+    <aside id="tools" aria-label="Tools and seeds">
+      <h2>🛠️ Tools <span class="keys">1–4</span></h2>
+      <div id="toolList"></div>
+      <h2>🌱 Seeds <span class="free-tag">FREE</span> <span class="keys">5–0</span></h2>
+      <div id="seedList"></div>
+      <p class="tip">Seeds are always free — plant everything you have, as long as it's free. Sell the harvest, buy upgrades.</p>
+    </aside>
+
+    <main id="garden-wrap">
+      <canvas id="garden" width="940" height="560"></canvas>
+      <div id="toast" aria-live="polite"></div>
+      <div id="daycard" hidden></div>
+      <div id="help" hidden>
+        <h3>How to play Kebon Lega</h3>
+        <p><b>1.</b> Pick a seed (free!) and click a tilled bed to plant it.</p>
+        <p><b>2.</b> Water it with the can — crops only grow on wet soil. Rain waters everything for free.</p>
+        <p><b>3.</b> Click a glowing ripe crop to harvest it, then sell it below.</p>
+        <p><b>4.</b> End the day to grow overnight. Each season (7 days) rewards some crops ×2 — plant what the season loves.</p>
+        <p><b>5.</b> Click pests to shoo them, or they block growth. Buy beds, a bigger can and a sprinkler in the shop.</p>
+        <p class="keys-line">Keys: 1 Hoe · 2 Water · 3 Harvest · 4 Fertilizer · 5–0 seeds · R refill can · Space end day · M sound · H help</p>
+        <button id="btn-close-help">Close</button>
+      </div>
+    </main>
+
+    <aside id="side" aria-label="Season, weather and shop">
+      <h2>🗓️ Season calendar</h2>
+      <div id="calendar"></div>
+      <p id="seasonBonus" class="bonus"></p>
+      <h2>🌦️ Weather</h2>
+      <div id="forecast"></div>
+      <h2>🏪 Warung upgrades</h2>
+      <div id="shop"></div>
+      <h2>📜 Garden log</h2>
+      <ul id="log"></ul>
+    </aside>
+  </div>
+
+  <footer id="bottombar">
+    <div id="harvestBox">
+      <span class="harvest-title">🧺 Harvest</span>
+      <span id="harvestList" class="harvest-list">Nothing harvested yet — plant, water, harvest!</span>
+      <button id="btn-sell" class="sell" title="Sell everything in your harvest basket">💰 Sell all</button>
+      <span id="sellValue" class="sell-value"></span>
+    </div>
+    <div id="hint">Pick a seed, click a bed to plant. Water it, end the day, harvest when it glows.</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
